@@ -17,6 +17,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { BrandText } from "@/components/BrandLogo";
 
 const contactInfo = [
   {
@@ -140,7 +141,7 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="relative py-24 bg-muted/30 overflow-hidden dashed-y-custom">
+    <section id="contact" className="relative overflow-hidden border-y border-border/70 bg-muted/25 py-20 sm:py-24">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <motion.div
@@ -153,7 +154,7 @@ const ContactSection = () => {
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 tracking-tight text-foreground">
             Connect With{" "}
             <span className="bg-gradient-to-r from-primary via-primary-light to-accent bg-clip-text text-transparent">
-              SPARCX Solutions
+              <BrandText>SPARCX Solutions</BrandText>
             </span>
           </h2>
           <p className="text-xs sm:text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">
@@ -170,7 +171,7 @@ const ContactSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="rounded-[30px] p-7 sm:p-8 bg-card border border-border/80 shadow-xs">
+            <div className="rounded-xl border border-border/80 bg-card p-6 shadow-sm sm:p-8">
               <h3 className="text-xl sm:text-2xl font-bold mb-2.5 text-foreground">
                 Start a Conversation
               </h3>
@@ -215,7 +216,7 @@ const ContactSection = () => {
               {contactInfo.map((item) => (
                 <div
                   key={item.label}
-                  className="p-4 rounded-2xl bg-card border border-border/80 text-left shadow-xs"
+                  className="rounded-lg border border-border/80 bg-card p-4 text-left transition-colors hover:border-primary/30"
                 >
                   <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-2">
                     <item.icon className="h-4 w-4" />
@@ -226,12 +227,12 @@ const ContactSection = () => {
                   {item.href ? (
                     <a
                       href={item.href}
-                      className="text-xs font-bold text-foreground hover:text-primary transition-colors block truncate mt-0.5"
+                      className="mt-0.5 block break-words text-xs font-bold text-foreground transition-colors hover:text-primary"
                     >
                       {item.value}
                     </a>
                   ) : (
-                    <div className="text-xs font-bold text-foreground truncate mt-0.5">
+                    <div className="mt-0.5 break-words text-xs font-bold text-foreground">
                       {item.value}
                     </div>
                   )}
@@ -248,7 +249,7 @@ const ContactSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="rounded-[32px] p-8 sm:p-10 bg-card border border-border/80 shadow-md">
+            <div className="rounded-xl border border-border/80 bg-card p-5 shadow-lg shadow-black/5 sm:p-8 lg:p-10">
               <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
                 Project Inquiry Form
               </h3>
@@ -269,7 +270,7 @@ const ContactSection = () => {
                       placeholder="Your name"
                       value={formData.name}
                       onChange={handleChange}
-                      className="rounded-xl bg-muted/40 border-border/80"
+                      className="rounded-lg bg-muted/40 border-border/80"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -284,7 +285,7 @@ const ContactSection = () => {
                       placeholder="you@company.com"
                       value={formData.email}
                       onChange={handleChange}
-                      className="rounded-xl bg-muted/40 border-border/80"
+                      className="rounded-lg bg-muted/40 border-border/80"
                     />
                   </div>
                 </div>
@@ -300,7 +301,7 @@ const ContactSection = () => {
                       placeholder="+91 98765 43210"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="rounded-xl bg-muted/40 border-border/80"
+                      className="rounded-lg bg-muted/40 border-border/80"
                     />
                   </div>
 
@@ -313,7 +314,7 @@ const ContactSection = () => {
                       name="projectType"
                       value={formData.projectType}
                       onChange={handleChange}
-                      className="w-full h-10 px-3 rounded-xl border border-border/80 bg-muted/40 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                      className="h-10 w-full rounded-lg border border-border/80 bg-muted/40 px-3 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ring sm:text-sm"
                     >
                       <option>Software Development</option>
                       <option>Embedded Digital Solutions</option>
@@ -335,7 +336,7 @@ const ContactSection = () => {
                     placeholder="Briefly describe your objectives, target timeline, and any existing systems or references…"
                     value={formData.message}
                     onChange={handleChange}
-                    className="rounded-xl bg-muted/40 border-border/80 resize-none text-xs sm:text-sm"
+                    className="resize-none rounded-lg bg-muted/40 border-border/80 text-xs sm:text-sm"
                   />
                 </div>
 

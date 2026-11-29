@@ -66,8 +66,8 @@ All colors MUST be HSL.
     --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     
     /* Typography */
-    --font-heading: 'Poppins', system-ui, sans-serif;
-    --font-body: 'Inter', system-ui, sans-serif;
+    --font-heading: 'Space Grotesk', ui-sans-serif, sans-serif;
+    --font-body: 'IBM Plex Sans', ui-sans-serif, sans-serif;
 
     --sidebar-background: 0 0% 98%;
 
@@ -145,32 +145,39 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground font-body;
+    @apply bg-background text-foreground font-body antialiased;
+    font-size: 1rem;
+    line-height: 1.65;
   }
   
   html {
     scroll-behavior: smooth;
   }
   
-  /* Heading styles */
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-bold;
+    @apply font-heading font-bold text-foreground;
+    letter-spacing: 0;
+    text-wrap: balance;
   }
   
   h1 {
-    @apply text-2xl sm:text-4xl lg:text-5xl xl:text-6xl;
+    font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+    line-height: 1.04;
   }
   
   h2 {
-    @apply text-xl sm:text-3xl lg:text-4xl xl:text-5xl;
+    font-size: clamp(1.9rem, 4vw, 3.25rem);
+    line-height: 1.12;
   }
   
   h3 {
-    @apply text-xl sm:text-2xl lg:text-3xl;
+    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+    line-height: 1.25;
   }
   
   h4 {
-    @apply text-lg sm:text-xl lg:text-2xl;
+    font-size: clamp(1.125rem, 1.8vw, 1.4rem);
+    line-height: 1.35;
   }
 }
 
@@ -271,6 +278,47 @@ All colors MUST be HSL.
   filter: drop-shadow(-12px 6px 2px rgba(0, 0, 0, 0.03));
 }
 
+.testimonial-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.testimonial-marquee-track,
+.testimonial-marquee-group {
+  display: flex;
+  width: max-content;
+}
+
+.testimonial-marquee-track {
+  animation: testimonial-marquee-right 64s linear infinite;
+  will-change: transform;
+}
+
+.testimonial-marquee-group {
+  flex: none;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+.testimonial-marquee-group > * {
+  width: min(82vw, 360px);
+  flex: none;
+}
+
+.testimonial-marquee:hover .testimonial-marquee-track,
+.testimonial-marquee:focus-within .testimonial-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes testimonial-marquee-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .codedale-dot-pattern {
   background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1.2px, transparent 1.3px);
   background-size: 24px 24px;
@@ -278,4 +326,20 @@ All colors MUST be HSL.
 
 .dark .codedale-dot-pattern {
   background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.2px, transparent 1.3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
 }

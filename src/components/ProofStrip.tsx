@@ -3,47 +3,45 @@ import { Compass, Target } from "lucide-react";
 
 const ProofStrip = () => {
   return (
-    <section className="relative py-10 dashed-y-custom bg-muted/40">
+    <section className="relative overflow-hidden border-y border-white/10 bg-neutral-950 py-12 text-white sm:py-16">
+      <div className="codedale-dot-pattern pointer-events-none absolute inset-0 opacity-20 [filter:brightness(0)_invert(1)] [mask-image:linear-gradient(to_right,black,transparent)]" />
       <div className="container mx-auto px-4">
-        {/* Simplified Vision & Mission Overview */}
-        <div className="grid md:grid-cols-2 gap-5 max-w-5xl mx-auto">
-          {/* Vision */}
+        <div className="relative mx-auto grid max-w-6xl divide-y divide-white/15 md:grid-cols-2 md:divide-x md:divide-y-0">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.05 }}
-            className="flex items-start gap-4 p-5 sm:p-6 rounded-[22px] bg-card border border-border/80 shadow-xs relative overflow-hidden"
+            className="group relative flex items-start gap-5 px-2 py-7 sm:px-8 md:py-3 md:pr-10"
           >
-            <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
-              <Compass className="h-5 w-5" />
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.05] text-primary transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+              <Compass className="h-5 w-5" strokeWidth={1.7} />
             </div>
             <div>
-              <div className="text-[11px] uppercase tracking-wider text-primary font-bold mb-1">
-                Our Vision
+              <div className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+                <span className="font-mono text-white/40">01</span> Our Vision
               </div>
-              <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed text-justify">
+              <p className="max-w-xl text-sm leading-7 text-white/75 sm:text-base">
                 To build impactful technology products that shape a smarter, more sustainable future for businesses and communities.
               </p>
             </div>
           </motion.div>
 
-          {/* Mission */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="flex items-start gap-4 p-5 sm:p-6 rounded-[22px] bg-card border border-border/80 shadow-xs relative overflow-hidden"
+            className="group relative flex items-start gap-5 px-2 py-7 sm:px-8 md:py-3 md:pl-10"
           >
-            <div className="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center shrink-0 mt-0.5">
-              <Target className="h-5 w-5" />
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.05] text-primary transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+              <Target className="h-5 w-5" strokeWidth={1.7} />
             </div>
             <div>
-              <div className="text-[11px] uppercase tracking-wider text-accent font-bold mb-1">
-                Our Mission
+              <div className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+                <span className="font-mono text-white/40">02</span> Our Mission
               </div>
-              <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed text-justify">
+              <p className="max-w-xl text-sm leading-7 text-white/75 sm:text-base">
                 To transform ideas and business requirements into reliable, scalable, and meaningful technology solutions.
               </p>
             </div>

@@ -1,5 +1,6 @@
 import { Linkedin, ExternalLink, Mail, Phone, MessageSquare } from "lucide-react";
 import { motion } from "framer-motion";
+import { BrandLogo, BrandText } from "@/components/BrandLogo";
 
 const fadeUp = {
   initial: { opacity: 0, y: 20 },
@@ -9,7 +10,7 @@ const fadeUp = {
 
 const Footer = () => {
   return (
-    <footer className="bg-background border-t border-border/80 py-16">
+    <footer className="border-t border-border/80 bg-background py-14 sm:py-16">
       <div className="container mx-auto px-4">
         {/* Availability Status Badge (CodeDale style) */}
         <div className="flex justify-center md:justify-start mb-8">
@@ -25,9 +26,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-10 mb-12 text-center md:text-left">
           {/* Brand & Positioning */}
           <motion.div className="space-y-4 md:col-span-1" {...fadeUp} transition={{ duration: 0.5 }}>
-            <div className="text-xl font-bold tracking-tight text-foreground">
-              SPARCX <span className="text-primary">SOLUTIONS</span>
-            </div>
+            <BrandLogo className="mx-auto h-9 md:mx-0" />
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed text-justify sm:text-left">
               A technology solutions and product innovation company based in Hyderabad, India. We engineer custom software, mobile apps, AI automation, and scalable digital products tailored to business requirements.
             </p>
@@ -36,14 +35,14 @@ const Footer = () => {
                 href="https://www.linkedin.com/company/sparcxsolutions/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-full bg-muted text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
+                className="rounded-lg border border-border bg-muted/60 p-2.5 text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
               <a
                 href="mailto:support@sparcx.in"
-                className="p-2.5 rounded-full bg-muted text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
+                className="rounded-lg border border-border bg-muted/60 p-2.5 text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
                 aria-label="Email"
               >
                 <Mail className="h-4 w-4" />
@@ -52,14 +51,14 @@ const Footer = () => {
                 href="https://wa.me/918019792661"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-full bg-muted text-muted-foreground hover:text-emerald-500 hover:bg-emerald-500/10 transition-all"
+                className="rounded-lg border border-border bg-muted/60 p-2.5 text-muted-foreground transition-all hover:border-emerald-500/30 hover:bg-emerald-500/5 hover:text-emerald-600"
                 aria-label="WhatsApp"
               >
                 <MessageSquare className="h-4 w-4" />
               </a>
               <a
                 href="https://sparcx.in"
-                className="p-2.5 rounded-full bg-muted text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
+                className="rounded-lg border border-border bg-muted/60 p-2.5 text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
                 aria-label="Website"
               >
                 <ExternalLink className="h-4 w-4" />
@@ -67,24 +66,19 @@ const Footer = () => {
             </div>
           </motion.div>
 
-          {/* Capabilities */}
+          {/* Services */}
           <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.1 }}>
             <h4 className="text-xs font-bold uppercase tracking-wider mb-4 text-primary">
-              Capabilities
+              Services
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm text-muted-foreground">
               <li>
-                <a href="#services" className="hover:text-primary transition-colors">
+                <a href="#services" className="transition-colors hover:text-primary hover:underline hover:underline-offset-4">
                   Software Development
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-primary transition-colors">
-                  Embedded Digital Solutions
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-primary transition-colors">
+                <a href="#services" className="transition-colors hover:text-primary hover:underline hover:underline-offset-4">
                   AI Agents & Automations
                 </a>
               </li>
@@ -98,22 +92,22 @@ const Footer = () => {
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm text-muted-foreground">
               <li>
-                <a href="#services" className="hover:text-primary transition-colors">
+                <a href="#services" className="transition-colors hover:text-primary hover:underline hover:underline-offset-4">
                   Core Services
                 </a>
               </li>
               <li>
-                <a href="#how-we-work" className="hover:text-primary transition-colors">
+                <a href="#how-we-work" className="transition-colors hover:text-primary hover:underline hover:underline-offset-4">
                   How We Work
                 </a>
               </li>
               <li>
-                <a href="#products" className="hover:text-primary transition-colors">
+                <a href="#products" className="transition-colors hover:text-primary hover:underline hover:underline-offset-4">
                   Our Products (Coming Soon)
                 </a>
               </li>
               <li>
-                <a href="#contact" className="hover:text-primary transition-colors">
+                <a href="#contact" className="transition-colors hover:text-primary hover:underline hover:underline-offset-4">
                   Contact & Inquiries
                 </a>
               </li>
@@ -128,13 +122,13 @@ const Footer = () => {
             <div className="space-y-2.5 text-xs sm:text-sm text-muted-foreground">
               <p className="flex items-center justify-center md:justify-start gap-2">
                 <Mail className="h-4 w-4 text-accent shrink-0" />
-                <a href="mailto:support@sparcx.in" className="hover:text-primary transition-colors">
+                <a href="mailto:support@sparcx.in" className="transition-colors hover:text-primary hover:underline hover:underline-offset-4">
                   support@sparcx.in
                 </a>
               </p>
               <p className="flex items-center justify-center md:justify-start gap-2">
                 <Phone className="h-4 w-4 text-accent shrink-0" />
-                <a href="tel:+918019792661" className="hover:text-primary transition-colors">
+                <a href="tel:+918019792661" className="transition-colors hover:text-primary hover:underline hover:underline-offset-4">
                   +91 80197 92661
                 </a>
               </p>
@@ -151,7 +145,7 @@ const Footer = () => {
         <div className="border-t border-border/60 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
             <p className="text-muted-foreground text-xs">
-              © 2026 SPARCX Solutions. All rights reserved.
+              © 2026 <BrandText>SPARCX Solutions</BrandText>. All rights reserved.
             </p>
             <p className="text-muted-foreground text-xs">
               Technology Solutions & Product Innovation · Hyderabad, India

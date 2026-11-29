@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -44,8 +45,9 @@ const Navigation = () => {
 
   const navItems = [
     { name: "Services", href: "#services" },
-    { name: "How We Work", href: "#how-we-work" },
-    { name: "Products", href: "#products" },
+    { name: "Our Work", href: "#work" },
+    { name: "Achievements", href: "#achievements" },
+    { name: "FAQs", href: "#faq" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -53,7 +55,7 @@ const Navigation = () => {
     <header className="fixed top-3 sm:top-5 left-0 right-0 z-50 flex justify-center items-center px-3 sm:px-6">
       <div
         ref={menuRef}
-        className={`w-full max-w-4xl rounded-[26px] md:rounded-full border transition-all duration-300 ${
+        className={`w-full max-w-6xl rounded-2xl md:rounded-full border transition-all duration-300 ${
           scrolled || isOpen
             ? "bg-white/95 dark:bg-card/95 backdrop-blur-xl border-black/10 dark:border-white/10 shadow-lg shadow-black/5"
             : "bg-white/90 dark:bg-card/90 backdrop-blur-md border-black/5 dark:border-white/5 shadow-md"
@@ -66,11 +68,7 @@ const Navigation = () => {
             onClick={(e) => handleSmoothScroll(e, "#home")}
             className="flex items-center gap-2 pl-1 group"
           >
-            <img
-              src="https://res.cloudinary.com/dppiuypop/image/upload/v1757152646/uploads/c8zrmasykfalqcqhahwc.png"
-              alt="SPARCX Logo"
-              className="h-7 sm:h-8 w-auto object-contain group-hover:scale-105 transition-transform"
-            />
+            <BrandLogo alt="SPARCX Solutions home" className="h-7 transition-transform group-hover:scale-105 sm:h-8" />
           </a>
 
           {/* Desktop Nav Links (CodeDale Pill Style) */}
@@ -102,6 +100,7 @@ const Navigation = () => {
             <button
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle menu"
+              aria-expanded={isOpen}
               className="md:hidden flex items-center justify-center w-9 h-9 rounded-full bg-black/5 dark:bg-white/5 text-foreground hover:bg-black/10 transition-colors"
             >
               <div className="w-4 h-3.5 flex flex-col justify-between">

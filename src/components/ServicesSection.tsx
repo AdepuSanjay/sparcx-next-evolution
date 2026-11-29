@@ -97,7 +97,7 @@ const ServicesSection = () => {
             transition={{ duration: 0.6 }}
           >
             <div className="inline-flex items-center px-4 py-2 rounded-full bg-accent/10 text-accent font-medium text-sm mb-4">
-              🚀 Our Services
+              Our Services
             </div>
             <h2 className="mb-6">
               Comprehensive{" "}

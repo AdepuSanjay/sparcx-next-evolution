@@ -1,6 +1,7 @@
 import { Eye, Target, Code, Lightbulb, Cpu, Shield } from "lucide-react";
 import { motion } from "framer-motion";
 import aboutImage from "@/assets/about-team.png";
+import { BrandText } from "@/components/BrandLogo";
 
 const pillars = [
   {
@@ -54,7 +55,7 @@ const AboutSection = () => {
               </span>
             </h2>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto text-justify sm:text-center">
-              SPARCX Solutions is a technology-driven company focused on software development, digital innovation, and building scalable products. We combine technology, creativity, and problem-solving to deliver practical solutions for businesses and communities.
+              <BrandText>SPARCX Solutions is a technology-driven company focused on software development, digital innovation, and building scalable products. We combine technology, creativity, and problem-solving to deliver practical solutions for businesses and communities.</BrandText>
             </p>
           </motion.div>
 

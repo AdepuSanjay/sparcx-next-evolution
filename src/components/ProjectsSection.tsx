@@ -99,7 +99,7 @@ const ProjectsSection = () => {
           {/* Header */}
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/10 text-accent font-medium text-xs tracking-wider uppercase mb-4">
-              🚀 Our Products & Solutions
+              Our Products & Solutions
             </div>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 tracking-tight">
               Featured <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Products & Innovations</span>

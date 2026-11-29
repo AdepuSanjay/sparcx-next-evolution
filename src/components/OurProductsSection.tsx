@@ -1,55 +1,56 @@
 import { motion } from "framer-motion";
 import { Sparkles, ArrowRight } from "lucide-react";
+import { BrandText } from "@/components/BrandLogo";
 
 const OurProductsSection = () => {
   return (
-    <section id="products" className="py-20 bg-muted/40 relative overflow-hidden dashed-y-custom">
-      <div className="container mx-auto px-4">
+    <section id="work" className="relative overflow-hidden border-y border-border/70 bg-muted/35 py-20 sm:py-24">
+      <span id="products" className="absolute -top-20" />
+      <div className="container mx-auto px-4 sm:px-6">
         <motion.div
-          className="max-w-4xl mx-auto rounded-[32px] border border-border/80 bg-card p-6 sm:p-10 text-center relative overflow-hidden shadow-xs"
+          className="mx-auto grid max-w-6xl overflow-hidden rounded-xl border border-border/80 bg-card shadow-lg shadow-black/5 lg:grid-cols-[1fr_1fr]"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6 }}
         >
-          {/* Subtle ambient blur */}
-          <div className="absolute top-0 right-0 size-60 bg-primary/10 rounded-full blur-3xl -z-10" />
-          <div className="absolute bottom-0 left-0 size-60 bg-accent/10 rounded-full blur-3xl -z-10" />
-
-          {/* Visual Innovation Graphic */}
-          <div className="relative h-36 sm:h-44 w-full rounded-[22px] overflow-hidden mb-6 border border-border/80 shadow-xs bg-muted">
+          <div className="group relative min-h-[280px] overflow-hidden bg-neutral-950 sm:min-h-[380px] lg:min-h-full">
             <img
               src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=1000"
               alt="SPARCX Product Innovation Lab"
-              className="w-full h-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               loading="lazy"
+              decoding="async"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/20" />
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 sm:p-8">
+              <div className="text-white">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/65"><BrandText logoClassName="h-[1.2em] brightness-0 invert">SPARCX / product lab</BrandText></p>
+                <p className="mt-2 text-lg font-semibold sm:text-xl">Ideas in development</p>
+              </div>
+              <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white backdrop-blur-sm">
+                <Sparkles className="h-5 w-5" />
+              </span>
+            </div>
           </div>
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight mb-3 text-foreground">
-            Our Products —{" "}
-            <span className="bg-gradient-to-r from-primary via-primary-light to-accent bg-clip-text text-transparent">
-              Coming Soon
-            </span>
-          </h2>
-
-          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-xl mx-auto mb-6">
-            We are actively designing and engineering proprietary digital products, intelligent tools, and business automation platforms. We will officially introduce our products here as they launch.
-          </p>
-
-          <div className="inline-flex flex-col sm:flex-row items-center gap-3 justify-center">
-            <a href="#contact">
-              <button className="px-6 py-2.5 rounded-full bg-primary text-primary-foreground font-semibold text-xs sm:text-sm hover:shadow-elegant hover:scale-102 transition-all inline-flex items-center gap-2">
-                <Sparkles className="h-3.5 w-3.5" />
-                Collaborate on a Product Idea
-              </button>
-            </a>
-            <a href="#services">
-              <button className="px-6 py-2.5 rounded-full bg-card border border-border/80 text-foreground font-semibold text-xs sm:text-sm hover:border-primary/40 transition-all inline-flex items-center gap-2 shadow-xs">
-                Explore Core Services
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </a>
+          <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-14">
+            <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" /> In development
+            </p>
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
+              Our Products — <span className="text-primary">Coming Soon</span>
+            </h2>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
+              We are actively designing and engineering proprietary digital products, intelligent tools, and business automation platforms. We will officially introduce our products here as they launch.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="#contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-light">
+                <Sparkles className="h-4 w-4" /> Collaborate on a Product Idea
+              </a>
+              <a href="#services" className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-muted">
+                Explore Core Services <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
           </div>
         </motion.div>
       </div>

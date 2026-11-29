@@ -20,20 +20,11 @@ const WhatsAppButton = () => {
       whileTap={{ scale: 0.95 }}
       className="fixed bottom-5 right-5 md:bottom-7 md:right-7 z-50 group"
     >
-      {/* Pulsing ring */}
-      <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-60 animate-ping" />
-      <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-30 animate-pulse" />
+      <span className="absolute -inset-1 rounded-full border border-[#25D366]/35" />
 
       {/* Main button */}
       <motion.div
-        className="relative flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] shadow-elegant"
-        animate={{ rotate: [0, -8, 8, -8, 0] }}
-        transition={{
-          duration: 1.4,
-          repeat: Infinity,
-          repeatDelay: 2.5,
-          ease: "easeInOut",
-        }}
+        className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#128C7E] shadow-lg shadow-[#128C7E]/25 transition-transform duration-300 group-hover:-translate-y-1 md:h-16 md:w-16"
       >
         {/* Official WhatsApp glyph */}
         <svg

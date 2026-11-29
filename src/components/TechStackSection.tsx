@@ -57,7 +57,7 @@ const TechStackSection = () => {
           transition={{ duration: 0.6 }}
         >
           <div className="inline-flex items-center px-4 py-2 rounded-full bg-accent/10 text-accent font-medium text-sm mb-4">
-            ⚡ Technology Stack
+            Technology Stack
           </div>
           <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-6">
             Powered by{" "}
