@@ -1,5 +1,7 @@
 import { Linkedin, ExternalLink, Mail, Phone, MessageSquare } from "lucide-react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { LEGAL_LINKS } from "@/config/legal";
 import { BrandLogo, BrandText } from "@/components/BrandLogo";
 
 const fadeUp = {
@@ -147,6 +149,11 @@ const Footer = () => {
             <p className="text-muted-foreground text-xs">
               © 2026 <BrandText>SPARCX Solutions</BrandText>. All rights reserved.
             </p>
+            <nav aria-label="Legal" className="flex flex-wrap justify-center gap-4 text-xs">
+              {LEGAL_LINKS.map((l) => (
+                <Link key={l.to} to={l.to} className="text-muted-foreground hover:text-primary hover:underline">{l.label}</Link>
+              ))}
+            </nav>
             <p className="text-muted-foreground text-xs">
               Technology Solutions & Product Innovation · Hyderabad, India
             </p>
